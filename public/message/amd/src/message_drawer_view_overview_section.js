@@ -448,7 +448,8 @@ function(
         if (loadedUnreadCounts) {
             var element = getTotalUnreadConversationCountElement(root);
             var count = parseInt(element.text());
-            count = count - 1;
+            // Salek: never below zero.
+            count = Math.max(0, count - 1);
             // Re-render the unread count.
             renderUnreadCount(root, count);
         }
@@ -573,9 +574,14 @@ function(
      */
     var markConversationAsRead = function(root, conversationElement) {
         var unreadCount = conversationElement.find(SELECTORS.UNREAD_COUNT);
+        // Salek: one unread conversation fewer only if this one was unread (opening a read
+        // conversation, such as the personal space, made the section's count -1).
+        var wasUnread = !unreadCount.hasClass('hidden') && parseInt(unreadCount.text(), 10) > 0;
         unreadCount.text('0');
         unreadCount.addClass('hidden');
-        decrementTotalUnreadConversationCount(root);
+        if (wasUnread) {
+            decrementTotalUnreadConversationCount(root);
+        }
     };
 
     /**
