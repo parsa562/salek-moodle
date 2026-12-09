@@ -43071,48 +43071,48 @@ table .sticky-column {
   --bs-table-code-color: #f8d1e3;
 }
 
-.table > tbody > tr > *,
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *) {
+.table > tbody > tr > * code,
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *) code {
   --bs-code-color: var(--bs-table-code-color);
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-primary, .table-primary *),
-.table > :is(thead, tfoot) :is(.table-primary, .table-primary *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-primary, .table-primary *) code,
+.table > :is(thead, tfoot) :is(.table-primary, .table-primary *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-secondary, .table-secondary *),
-.table > :is(thead, tfoot) :is(.table-secondary, .table-secondary *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-secondary, .table-secondary *) code,
+.table > :is(thead, tfoot) :is(.table-secondary, .table-secondary *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-success, .table-success *),
-.table > :is(thead, tfoot) :is(.table-success, .table-success *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-success, .table-success *) code,
+.table > :is(thead, tfoot) :is(.table-success, .table-success *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-info, .table-info *),
-.table > :is(thead, tfoot) :is(.table-info, .table-info *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-info, .table-info *) code,
+.table > :is(thead, tfoot) :is(.table-info, .table-info *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-warning, .table-warning *),
-.table > :is(thead, tfoot) :is(.table-warning, .table-warning *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-warning, .table-warning *) code,
+.table > :is(thead, tfoot) :is(.table-warning, .table-warning *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-danger, .table-danger *),
-.table > :is(thead, tfoot) :is(.table-danger, .table-danger *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-danger, .table-danger *) code,
+.table > :is(thead, tfoot) :is(.table-danger, .table-danger *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-light, .table-light *),
-.table > :is(thead, tfoot) :is(.table-light, .table-light *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-light, .table-light *) code,
+.table > :is(thead, tfoot) :is(.table-light, .table-light *) code {
   --bs-code-color: #831046;
 }
 
-:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-dark, .table-dark *),
-.table > :is(thead, tfoot) :is(.table-dark, .table-dark *) {
+:is(.table-striped > tbody > tr:nth-of-type(odd) > *, .table-striped-columns > :not(caption) > tr > :nth-child(even), .table-hover > tbody > tr:hover > *, .table-active, .table-active > *):is(.table-dark, .table-dark *) code,
+.table > :is(thead, tfoot) :is(.table-dark, .table-dark *) code {
   --bs-code-color: #f8d1e3;
 }
 
