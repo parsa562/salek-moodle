@@ -54,16 +54,23 @@ $table-tinted-cells: if(
     --#{$prefix}table-code-color: #{$table-code-color-dark};
 }
 
-.table > tbody > tr > *,
-:is(#{$table-shaded-cells}) {
+// Salek: every selector below ends in `code`, so the colour is set on the inline code itself instead of on the cells.
+// The code element is the only one which reads --bs-code-color (see Bootstrap's _reboot.scss), so it gets the same
+// colour. But the browser now checks these selectors for code elements only: before, it checked them for every element
+// of the page, and the `.table-#{$color} *` parts made it walk up all the ancestors of each one, eight times. On pages
+// with many elements (question bank, permissions) that took a noticeable part of the page load.
+// The colour only differs from upstream for code in a table nested in a striped, hovered or tinted cell of another
+// table, or in a colour mode region inside a cell: the nearest cell no longer wins there.
+.table > tbody > tr > * code,
+:is(#{$table-shaded-cells}) code {
     --#{$prefix}code-color: var(--#{$prefix}table-code-color);
 }
 
 // The tints stay light in both colour modes and get darker on hover and active, so inline code on them needs a darker
 // colour than the global one. The .table-dark tint stays dark in both colour modes, so code on it uses the dark mode one.
 @each $color, $value in $table-variants {
-    :is(#{$table-tinted-cells}):is(.table-#{$color}, .table-#{$color} *),
-    .table > :is(thead, tfoot) :is(.table-#{$color}, .table-#{$color} *) {
+    :is(#{$table-tinted-cells}):is(.table-#{$color}, .table-#{$color} *) code,
+    .table > :is(thead, tfoot) :is(.table-#{$color}, .table-#{$color} *) code {
         --#{$prefix}code-color: #{if($color == "dark", $table-code-color-dark, $table-code-color-tinted)};
     }
 }
