@@ -62,9 +62,66 @@ class login_forgot_password_form extends moodleform {
         $mform->addElement('text', 'email', get_string('email'), 'maxlength="100" size="30"' . $purpose);
         $mform->setType('email', PARAM_RAW_TRIMMED);
 
-        // Avoid the user to fill both fields.
-        $mform->disabledIf('email', 'username', 'neq', '');
-        $mform->disabledIf('username', 'email', 'neq', '');
+        // Neither field is locked by the other (Moodle locked each while the other had a value: a
+        // browser that fills both at once, as when a saved email address is chosen, locked both,
+        // and the form could not be used until the page was reloaded). Both filled by hand: the
+        // validation asks for one of them, and both stay editable.
+
+        // A browser that fills both fields at once (a saved email address chosen in one of them):
+        // the value stays in one field only, an email address in the email field, anything else in
+        // the username field (the field chosen, when the two values differ); the other is emptied.
+        // Typing or pasting is left alone (only a fill by the browser, which changes both fields at
+        // the same moment, is tidied).
+        global $PAGE;
+        $PAGE->requires->js_amd_inline(<<<'JS'
+(function() {
+    var username = document.getElementById('id_username');
+    var email = document.getElementById('id_email');
+    if (!username || !email) {
+        return;
+    }
+    var changed = {};
+    var byBrowser = function(field) {
+        try {
+            return field.matches(':autofill');
+        } catch (e) {
+            try {
+                return field.matches(':-webkit-autofill');
+            } catch (e2) {
+                return false;
+            }
+        }
+    };
+    var tidy = function(event) {
+        var field = event.target;
+        var other = field === username ? email : username;
+        var now = Date.now();
+        changed[field.id] = now;
+        // (Keys, pasting, deleting: the user's own input.)
+        if (event.inputType && event.inputType !== 'insertReplacementText') {
+            return;
+        }
+        if (!field.value.trim() || !other.value.trim()) {
+            return;
+        }
+        if (now - (changed[other.id] || 0) > 50 && !(byBrowser(field) && byBrowser(other))) {
+            return;
+        }
+        var keep;
+        if (field.value.trim() === other.value.trim()) {
+            keep = /^[^\s@]+@[^\s@]+$/.test(email.value.trim()) ? email : username;
+        } else {
+            keep = document.activeElement === username ? username : email;
+        }
+        var empty = keep === email ? username : email;
+        empty.value = '';
+        empty.dispatchEvent(new Event('change', {bubbles: true}));
+    };
+    username.addEventListener('input', tidy);
+    email.addEventListener('input', tidy);
+})();
+JS
+        );
 
         $mform->addElement('html', '<hr />');
 
