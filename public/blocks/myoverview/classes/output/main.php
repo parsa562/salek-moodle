@@ -578,7 +578,7 @@ class main implements renderable, templatable {
                 }
                 if ($categorytomanage = \core_course_category::get_nearest_editable_subcategory($coursecat, ['manage'])) {
                     $managebutton = new \single_button(
-                        new \moodle_url('/course/management.php', ['category' => $categorytomanage->id]),
+                        new \moodle_url('/course/management.php', ['categoryid' => $categorytomanage->id]),
                         $managebuttonname,
                     );
                     $buttons[] = $managebutton->export_for_template($output);
